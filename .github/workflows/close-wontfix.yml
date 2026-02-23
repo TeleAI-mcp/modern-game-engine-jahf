@@ -1,0 +1,17 @@
+name: Close wontfix issues
+
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  close:
+    if: github.event.label.name == 'wontfix'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close issue with comment
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue close $ISSUE_NUMBER --comment "Automatically closed because 'wontfix' label was added."
